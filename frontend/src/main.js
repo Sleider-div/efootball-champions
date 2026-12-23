@@ -39,7 +39,7 @@ function showRound() {
   filter();
 }
 
-$("#round").value = Math.max(0, rounds.findLastIndex((r) => r.length));
+$("#round").value = Math.max(0, rounds.findIndex((r) => r.some((m) => m.status !== "confirmed")));
 $("#round").addEventListener("change", showRound);
 $("#search").addEventListener("input", filter);
 
