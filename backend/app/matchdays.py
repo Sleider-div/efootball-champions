@@ -19,8 +19,8 @@ def generate_matchday(tournament_id: int, db: Session = Depends(get_db)):
 
     players = list(db.scalars(text("SELECT player_id FROM tournament_players WHERE tournament_id = :t"), params))
     last = db.scalar(text("SELECT coalesce(max(round_number), 0) FROM matchdays WHERE tournament_id = :t"), params)
-    if len(players) < 2 or len(players) % 2:
-        raise HTTPException(409, "Se necesita un número par de jugadores")
+    if len(players) != 36:
+        raise HTTPException(409, "Se necesitan 36 jugadores inscritos")
     if last >= min(8, len(players) - 1):
         raise HTTPException(409, "Ya se generaron todas las jornadas")
 
