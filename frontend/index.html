@@ -6,9 +6,13 @@
   <title>eFootball Champions</title>
 </head>
 <body>
-  <main>
+  <header>
+    <p class="kicker">Temporada 2027</p>
     <h1>🏆 eFootball Champions</h1>
+    <p>36 jugadores · 8 jornadas · un campeón</p>
     <a class="button" href="https://wa.me/573001234567?text=Quiero%20inscribirme%20en%20eFootball%20Champions">Inscribirme</a>
+  </header>
+  <main>
     <details>
       <summary>📜 Reglas y premios</summary>
       <p><b>Inscripción:</b> 3 capiras. Cupo: 36 jugadores.</p>
@@ -20,13 +24,22 @@
       <p><b>Inasistencia:</b> si un jugador no se conecta, gana 3-0 el que esté conectado. Debe enviar captura al grupo.</p>
       <p><b>Plazo por jornada:</b> por definir.</p>
     </details>
-    <p id="message">Cargando clasificación…</p>
-    <div class="scroll">
+    <nav>
+      <button data-view="table" class="active">Clasificación</button>
+      <button data-view="games">Jornadas</button>
+    </nav>
+    <input id="search" type="search" placeholder="🔍 Busca tu nombre">
+    <section id="table">
       <table>
         <thead><tr><th>#</th><th>Jugador</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>DG</th><th>PTS</th></tr></thead>
         <tbody id="rows"></tbody>
       </table>
-    </div>
+      <p class="legend">🟢 Clasificado · 🟡 Playoffs · 🔴 Eliminado</p>
+    </section>
+    <section id="games" hidden>
+      <select id="round"></select>
+      <div id="matches"></div>
+    </section>
   </main>
   <script type="module" src="/src/main.js"></script>
 </body>

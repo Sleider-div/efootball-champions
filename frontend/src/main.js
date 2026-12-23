@@ -1,20 +1,55 @@
 import "./style.css";
 
+const $ = (selector) => document.querySelector(selector);
+const load = (file) => fetch(`data/${file}.json`).then((r) => r.json()).catch(() => []);
 const columns = ["pos", "nickname", "pj", "g", "e", "p", "gf", "gc", "dg", "pts"];
-const message = document.querySelector("#message");
 
-try {
-  const response = await fetch("data/standings.json");
-  if (!response.ok) throw new Error(response.status);
-
-  for (const player of await response.json()) {
-    const row = document.querySelector("#rows").insertRow();
-    row.className = player.zona;
-    for (const column of columns) row.insertCell().textContent = player[column];
-  }
-  message.textContent = "Verde: clasificado · Amarillo: playoffs · Rojo: eliminado";
-} catch (error) {
-  message.textContent = "No se pudo cargar la clasificación.";
-  console.error(error);
+function el(tag, text, className = "") {
+  const node = document.createElement(tag);
+  node.textContent = text;
+  node.className = className;
+  return node;
 }
-import "./matchdays.js";
+
+function filter() {
+  const term = $("#search").value.toLowerCase();
+  for (const item of document.querySelectorAll("#rows tr, .match")) {
+    item.hidden = !item.textContent.toLowerCase().includes(term);
+  }
+}
+
+for (const player of await load("standings")) {
+  const row = $("#rows").insertRow();
+  row.className = player.zona;
+  for (const column of columns) row.insertCell().textContent = player[column];
+}
+
+const rounds = await Promise.all([1, 2, 3, 4, 5, 6, 7, 8].map((n) => load(`matchday-${n}`)));
+rounds.forEach((_, i) => $("#round").add(new Option(`Jornada ${i + 1}`, i)));
+
+function showRound() {
+  const matches = rounds[$("#round").value];
+  $("#matches").replaceChildren(...matches.map((m) => {
+    const card = el("div", "", "match");
+    const score = m.status === "confirmed" ? `${m.home_goals} - ${m.away_goals}` : "VS";
+    card.append(el("span", m.home), el("b", score), el("span", m.away));
+    return card;
+  }));
+  if (!matches.length) $("#matches").append(el("p", "Aún no hay partidos."));
+  filter();
+}
+
+$("#round").value = Math.max(0, rounds.findLastIndex((r) => r.length));
+$("#round").addEventListener("change", showRound);
+$("#search").addEventListener("input", filter);
+
+for (const button of document.querySelectorAll("nav button")) {
+  button.addEventListener("click", () => {
+    for (const other of document.querySelectorAll("nav button")) {
+      other.classList.toggle("active", other === button);
+      $(`#${other.dataset.view}`).hidden = other !== button;
+    }
+  });
+}
+
+showRound();
