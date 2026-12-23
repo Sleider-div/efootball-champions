@@ -6,27 +6,17 @@
   <title>eFootball Champions</title>
 </head>
 <body>
-  <header>
-    <p class="kicker">Temporada 2027</p>
+  <header style="background-image: linear-gradient(#06125ccc, #070b24f2), url('hero.jpg'), repeating-linear-gradient(90deg, #14532d 0 60px, #166534 60px 120px)">
+    <p class="kicker">eFootball™ Mobile · Temporada 2027</p>
     <h1>🏆 eFootball Champions</h1>
     <p>36 jugadores · 8 jornadas · un campeón</p>
     <a class="button" href="https://wa.me/573001234567?text=Quiero%20inscribirme%20en%20eFootball%20Champions">Inscribirme</a>
   </header>
   <main>
-    <details>
-      <summary>📜 Reglas y premios</summary>
-      <p><b>Inscripción:</b> 3 capiras. Cupo: 36 jugadores.</p>
-      <p><b>Campeón:</b> 800.</p>
-      <p><b>Subcampeón:</b> no paga la inscripción del próximo torneo.</p>
-      <p><b>Puntos:</b> victoria 3, empate 1, derrota 0. Son 8 jornadas.</p>
-      <p><b>Desempate:</b> diferencia de goles, goles a favor, victorias y orden de inscripción.</p>
-      <p><b>Clasificación:</b> 1–8 directo, 9–24 playoffs, 25–36 eliminados.</p>
-      <p><b>Inasistencia:</b> si un jugador no se conecta, gana 3-0 el que esté conectado. Debe enviar captura al grupo.</p>
-      <p><b>Plazo por jornada:</b> por definir.</p>
-    </details>
     <nav>
       <button data-view="table" class="active">Clasificación</button>
       <button data-view="games">Jornadas</button>
+      <button data-view="rules">Reglas</button>
     </nav>
     <input id="search" type="search" placeholder="🔍 Busca tu nombre">
     <section id="table">
@@ -40,7 +30,19 @@
       <select id="round"></select>
       <div id="matches"></div>
     </section>
+    <section id="rules" hidden class="panel">
+      <h2>Reglas y premios</h2>
+      <p>💰 <b>Inscripción:</b> 3 capiras. Cupo: 36 jugadores.</p>
+      <p>🏆 <b>Campeón:</b> 800.</p>
+      <p>🥈 <b>Subcampeón:</b> no paga la inscripción del próximo torneo.</p>
+      <p>⚽ <b>Puntos:</b> victoria 3, empate 1, derrota 0. Son 8 jornadas.</p>
+      <p>📊 <b>Desempate:</b> diferencia de goles, goles a favor, victorias y orden de inscripción.</p>
+      <p>🎯 <b>Clasificación:</b> 1–8 directo, 9–24 playoffs, 25–36 eliminados.</p>
+      <p>📵 <b>Inasistencia:</b> gana 3-0 el que esté conectado, con captura.</p>
+      <p>⏱️ <b>Plazo por jornada:</b> 3 días.</p>
+    </section>
   </main>
   <script type="module" src="/src/main.js"></script>
+  <footer>Torneo de aficionados. No afiliado a KONAMI.</footer>
 </body>
 </html>

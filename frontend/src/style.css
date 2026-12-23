@@ -28,3 +28,10 @@ td:nth-child(2) { text-align: left; font-weight: 600; }
 @media (max-width: 500px) {
   th:nth-child(n+4):nth-child(-n+8), td:nth-child(n+4):nth-child(-n+8) { display: none; }
 }
+:root { --card: #101a5c; --accent: #ffe600; }
+header { background-size: cover; background-position: center; border-bottom: 4px solid var(--accent); }
+h1 { text-transform: uppercase; font-style: italic; font-weight: 900; }
+.button { background: var(--accent); text-transform: uppercase; }
+.panel { background: var(--card); border-radius: 12px; padding: 1rem; }
+.match { border-left: 4px solid var(--accent); }
+footer { text-align: center; padding: 1rem; font-size: .8rem; opacity: .6; }
