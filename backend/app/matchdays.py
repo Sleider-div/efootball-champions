@@ -77,3 +77,9 @@ def get_matchday(tournament_id: int, round_number: int, db: Session = Depends(ge
         ORDER BY m.id
     """), {"t": tournament_id, "r": round_number}).mappings()
     return [dict(row) for row in rows]
+
+
+@router.get("/{tournament_id}/standings")
+def get_standings(tournament_id: int, db: Session = Depends(get_db)):
+    query = text("SELECT * FROM standings WHERE tournament_id = :t ORDER BY pos")
+    return [dict(row) for row in db.execute(query, {"t": tournament_id}).mappings()]
