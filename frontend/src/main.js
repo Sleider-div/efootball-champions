@@ -1,7 +1,7 @@
 import "./style.css";
 
 const $ = (selector) => document.querySelector(selector);
-const load = (file) => fetch(`data/${file}.json`).then((r) => r.json()).catch(() => []);
+const load = (file) => fetch(`data/${file}.json?t=${Date.now()}`, { cache: "no-store" }).then((r) => r.json()).catch(() => []);
 const columns = ["pos", "nickname", "pj", "g", "e", "p", "gf", "gc", "dg", "pts"];
 
 function el(tag, text, className = "") {
