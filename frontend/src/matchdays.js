@@ -11,7 +11,7 @@ main.append(title, select, list);
 
 async function load() {
   list.replaceChildren();
-  const response = await fetch(`/api/tournaments/1/matchdays/${select.value}`);
+  const response = await fetch(`data/matchday-${select.value}.json`);
   if (!response.ok) return;
 
   for (const match of await response.json()) {

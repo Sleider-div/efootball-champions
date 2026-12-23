@@ -4,7 +4,7 @@ const columns = ["pos", "nickname", "pj", "g", "e", "p", "gf", "gc", "dg", "pts"
 const message = document.querySelector("#message");
 
 try {
-  const response = await fetch("/api/tournaments/1/standings");
+  const response = await fetch("data/standings.json");
   if (!response.ok) throw new Error(response.status);
 
   for (const player of await response.json()) {

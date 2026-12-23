@@ -10,3 +10,4 @@ td:nth-child(2) { text-align: left; }
 select { padding: .5rem; font-size: 1rem; }
 ul { list-style: none; padding: 0; }
 li { padding: .6rem; text-align: center; border-bottom: 1px solid #ffffff22; }
+.button { display: inline-block; padding: .7rem 1.2rem; border-radius: 8px; background: #22c55e; color: #000; font-weight: bold; text-decoration: none; }
