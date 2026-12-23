@@ -7,3 +7,6 @@ td:nth-child(2) { text-align: left; }
 .clasificado td:first-child { background: #15803d; }
 .playoffs td:first-child { background: #a16207; }
 .eliminado td:first-child { background: #b91c1c; }
+select { padding: .5rem; font-size: 1rem; }
+ul { list-style: none; padding: 0; }
+li { padding: .6rem; text-align: center; border-bottom: 1px solid #ffffff22; }

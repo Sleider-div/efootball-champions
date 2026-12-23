@@ -17,3 +17,4 @@ try {
   message.textContent = "No se pudo cargar la clasificación.";
   console.error(error);
 }
+import "./matchdays.js";
