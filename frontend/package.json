@@ -1,0 +1,7 @@
+{
+  "name": "efootball-champions-web",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite --host 0.0.0.0" },
+  "devDependencies": { "vite": "^7.0.0" }
+}

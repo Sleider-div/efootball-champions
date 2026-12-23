@@ -1,0 +1,9 @@
+body { margin: 0; font-family: system-ui, sans-serif; background: #0a1033; color: #fff; }
+main { max-width: 800px; margin: auto; padding: 1rem; }
+.scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: .5rem; text-align: center; border-bottom: 1px solid #ffffff22; }
+td:nth-child(2) { text-align: left; }
+.clasificado td:first-child { background: #15803d; }
+.playoffs td:first-child { background: #a16207; }
+.eliminado td:first-child { background: #b91c1c; }
