@@ -7,11 +7,13 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Mapped, Session, mapped_column
 
 from app.database import Base, get_db
+from app.security import admin_only
 from app.results import router as results_router
 from app.matchdays import router as matchdays_router
 from app.tournaments import router as tournaments_router
 
 app = FastAPI(title="eFootball Champions API", version="0.2.0")
+app.middleware("http")(admin_only)
 app.include_router(results_router)
 app.include_router(matchdays_router)
 app.include_router(tournaments_router)

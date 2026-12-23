@@ -39,6 +39,7 @@ services:
       context: ./backend
     environment:
       DB_PASSWORD: ${DB_PASSWORD}
+      ADMIN_KEY: ${ADMIN_KEY}
     container_name: champions_api
     restart: unless-stopped
     ports:

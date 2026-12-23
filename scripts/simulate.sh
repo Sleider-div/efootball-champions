@@ -12,7 +12,7 @@ for round in {2..8}; do
        WHERE status = 'scheduled'
        AND matchday_id IN (SELECT id FROM matchdays WHERE tournament_id = 1);"
   if (( round < 8 )); then
-    curl -fsS -X POST http://localhost:8000/tournaments/1/matchdays
+    curl -fsS -X POST -H "X-Admin-Key: $(grep ^ADMIN_KEY= .env | cut -d= -f2)" http://localhost:8000/tournaments/1/matchdays
     echo
   fi
 done
