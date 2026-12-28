@@ -1,54 +1,45 @@
+import os
 import random
+from collections import Counter
 
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.database import engine
+from app.services.pairing import pair
+
+t, rounds = int(os.environ["T"]), int(os.environ["J"])
+resting = {6: 1, 7: 3}[rounds]  # descansos por jornada
 
 with Session(engine) as db, db.begin():
-    if db.scalar(text("""
-        SELECT count(*) FROM matches m JOIN matchdays d ON d.id = m.matchday_id
-        WHERE d.tournament_id = 1 AND m.status = 'confirmed'
-    """)):
+    mine = "SELECT id FROM matchdays WHERE tournament_id = :t"
+    if db.scalar(text(f"SELECT count(*) FROM matches WHERE status = 'confirmed' AND matchday_id IN ({mine})"), {"t": t}):
         raise SystemExit("Ya hay resultados: no se puede volver a sortear")
+    players = list(db.scalars(text("SELECT player_id FROM tournament_players WHERE tournament_id = :t"), {"t": t}))
+    if len(players) != 21:
+        raise SystemExit(f"Se necesitan 21 inscritos (hay {len(players)})")
 
-    players = list(db.scalars(text("SELECT player_id FROM tournament_players WHERE tournament_id = 1")))
-    if len(players) != 36:
-        raise SystemExit("Se necesitan 36 inscritos")
-
-    db.execute(text("DELETE FROM matches WHERE matchday_id IN (SELECT id FROM matchdays WHERE tournament_id = 1)"))
-    db.execute(text("DELETE FROM matchdays WHERE tournament_id = 1"))
+    db.execute(text(f"DELETE FROM matches WHERE matchday_id IN ({mine})"), {"t": t})
+    db.execute(text("DELETE FROM matchdays WHERE tournament_id = :t"), {"t": t})
 
     random.shuffle(players)
-    fixed, *ring = players
-    rounds = []
-    for shift in random.sample(range(35), 8):
-        table = [fixed, *ring[shift:], *ring[:shift]]
-        rivals = {}
-        for a, b in zip(table[:18], reversed(table[18:])):
-            rivals[a], rivals[b] = b, a
-        rounds.append(rivals)
+    played, home = set(), Counter()
+    for r in range(rounds):
+        rest = set(players[r * resting:(r + 1) * resting])
+        active = [p for p in players if p not in rest]
+        random.shuffle(active)
+        matches = pair(active, played)
+        day = db.scalar(text(
+            "INSERT INTO matchdays (tournament_id, round_number) VALUES (:t, :n) RETURNING id"
+        ), {"t": t, "n": r + 1})
+        for a, b in matches:
+            played.add(frozenset((a, b)))
+            if home[a] > home[b]:
+                a, b = b, a
+            home[a] += 1
+            db.execute(text(
+                "INSERT INTO matches (matchday_id, home_player_id, away_player_id) VALUES (:d, :a, :b)"
+            ), {"d": day, "a": a, "b": b})
 
-    for first in (0, 2, 4, 6):
-        a, b = rounds[first], rounds[first + 1]
-        games, seen = ([], []), set()
-        for player in players:
-            while player not in seen:
-                rival = a[player]
-                games[0].append((player, rival))
-                games[1].append((rival, b[rival]))
-                seen |= {player, rival}
-                player = b[rival]
-
-        for number, matches in enumerate(games, first + 1):
-            day = db.scalar(text(
-                "INSERT INTO matchdays (tournament_id, round_number) VALUES (1, :n) RETURNING id"
-            ), {"n": number})
-            random.shuffle(matches)
-            for home, away in matches:
-                db.execute(text(
-                    "INSERT INTO matches (matchday_id, home_player_id, away_player_id) VALUES (:d, :h, :a)"
-                ), {"d": day, "h": home, "a": away})
-
-    db.execute(text("UPDATE tournaments SET status = 'active' WHERE id = 1"))
-    print("Sorteo listo: 8 jornadas, 144 partidos")
+    db.execute(text("UPDATE tournaments SET status = 'active' WHERE id = :t"), {"t": t})
+    print(f"Sorteo listo: {rounds} jornadas")

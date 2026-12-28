@@ -32,6 +32,6 @@ ranked AS (
 )
 SELECT *,
        CASE WHEN pos <= 8 THEN 'clasificado'
-            WHEN pos <= 24 THEN 'playoffs'
+            WHEN pos <= 16 THEN 'playoffs'
             ELSE 'eliminado' END AS zona
 FROM ranked;
