@@ -35,3 +35,89 @@ h1 { text-transform: uppercase; font-style: italic; font-weight: 900; }
 .panel { background: var(--card); border-radius: 12px; padding: 1rem; }
 .match { border-left: 4px solid var(--accent); }
 footer { text-align: center; padding: 1rem; font-size: .8rem; opacity: .6; }
+
+/* ===== JSYL - FASES DE CLASIFICACIÓN ===== */
+
+.phase-heading {
+  color: #ffffff;
+  min-width: 145px;
+}
+
+.phase-cell {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.phase-badge {
+  display: inline-block;
+  padding: 6px 9px;
+  border-radius: 7px;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: .3px;
+}
+
+.phase-badge.direct {
+  background: #7c3aed;
+  color: #ffffff;
+}
+
+.phase-badge.octavos {
+  background: #2563eb;
+  color: #ffffff;
+}
+
+.phase-badge.playoffs {
+  background: #d97706;
+  color: #ffffff;
+}
+
+.phase-badge.eliminado {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+/* Color de la columna de posiciones */
+tr.direct td:first-child {
+  background: #7c3aed;
+}
+
+tr.octavos td:first-child {
+  background: #2563eb;
+}
+
+tr.playoffs td:first-child {
+  background: #b45309;
+}
+
+tr.eliminado td:first-child {
+  background: #b91c1c;
+}
+
+/* Separación visual de las fases */
+tr.direct {
+  border-left: 3px solid #a78bfa;
+}
+
+tr.octavos {
+  border-left: 3px solid #60a5fa;
+}
+
+tr.playoffs {
+  border-left: 3px solid #fbbf24;
+}
+
+tr.eliminado {
+  border-left: 3px solid #f87171;
+}
+
+@media (max-width: 600px) {
+  .phase-badge {
+    font-size: 9px;
+    padding: 5px 6px;
+  }
+
+  .phase-heading {
+    min-width: 115px;
+  }
+}

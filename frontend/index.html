@@ -1,48 +1,90 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>eFootball Champions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JSYL - Liga eFootball Mobile</title>
 </head>
+
 <body>
-  <header style="background-image: linear-gradient(#06125ccc, #070b24f2), url('hero.jpg'), repeating-linear-gradient(90deg, #14532d 0 60px, #166534 60px 120px)">
-    <p class="kicker">eFootball™ Mobile · Temporada 2027</p>
-    <h1>🏆 eFootball Champions</h1>
+  <header>
+    <h1>🏆 JSYL</h1>
     <p>21 jugadores · 6 jornadas · un campeón</p>
-    <a class="button" href="https://wa.me/573001234567?text=Quiero%20inscribirme%20en%20eFootball%20Champions">Inscribirme</a>
   </header>
+
+  <nav>
+    <button data-view="standings">Clasificación</button>
+    <button data-view="games">Partidos</button>
+    <button data-view="rules">Reglas</button>
+  </nav>
+
   <main>
-    <nav>
-      <button data-view="table" class="active">Clasificación</button>
-      <button data-view="games">Jornadas</button>
-      <button data-view="rules">Reglas</button>
-    </nav>
-    <input id="search" type="search" placeholder="🔍 Busca tu nombre">
-    <section id="table">
-      <table>
-        <thead><tr><th>#</th><th>Jugador</th><th>PJ</th><th>G</th><th>E</th><th>P</th><th>GF</th><th>GC</th><th>DG</th><th>PTS</th></tr></thead>
-        <tbody id="rows"></tbody>
-      </table>
+    <section id="standings" class="panel">
+      <h2>📊 Tabla de posiciones</h2>
+      <div class="table-container">
+        <table>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
       <p class="legend">🟢 Clasificado · 🟡 Playoffs · 🔴 Eliminado</p>
     </section>
+
     <section id="games" hidden>
       <select id="round"></select>
       <div id="matches"></div>
     </section>
+
     <section id="rules" hidden class="panel">
-      <h2>Reglas y premios</h2>
+      <h2>📜 Reglas y premios</h2>
+
       <p>💰 <b>Inscripción:</b> 3 capiras. Cupo: 21 jugadores.</p>
       <p>🏆 <b>Campeón:</b> 800.</p>
       <p>🥈 <b>Subcampeón:</b> no paga la inscripción del próximo torneo.</p>
       <p>⚽ <b>Puntos:</b> victoria 3, empate 1, derrota 0. Son 6 jornadas.</p>
       <p>📊 <b>Desempate:</b> diferencia de goles, goles a favor, victorias y orden de inscripción.</p>
-      <p>🎯 <b>Clasificación:</b> 1–8 directo, 9–16 playoffs, 17–21 eliminados.</p>
+
+      <hr>
+
+      <h2>🏆 Clasificación a eliminatorias</h2>
+      <p>La posición final en la liga determinará el camino de cada jugador hacia el campeonato.</p>
+
+      <div class="qualification-table">
+
+        <div class="qualification-item direct">
+          <b>🥇 PUESTOS 1.º – 4.º</b>
+          <span>Clasifican directamente a cuartos de final.</span>
+        </div>
+
+        <div class="qualification-item round12">
+          <b>🟢 PUESTOS 5.º – 8.º</b>
+          <span>Clasifican a la ronda de 12.</span>
+        </div>
+
+        <div class="qualification-item playoffs">
+          <b>🟡 PUESTOS 9.º – 16.º</b>
+          <span>Disputan playoffs para avanzar.</span>
+        </div>
+
+        <div class="qualification-item eliminated">
+          <b>🔴 PUESTOS 17.º – 21.º</b>
+          <span>Quedan eliminados de la competición.</span>
+        </div>
+
+      </div>
+
+      <hr>
+
+      <h2>📌 Otras reglas</h2>
       <p>📵 <b>Inasistencia:</b> gana 3-0 el que esté conectado, con captura.</p>
       <p>⏱️ <b>Plazo por jornada:</b> 3 días.</p>
+
     </section>
   </main>
+
   <script type="module" src="/src/main.js"></script>
-  <footer>Torneo de aficionados. No afiliado a KONAMI.</footer>
+
+  <footer>
+    Torneo de aficionados. No afiliado a KONAMI.
+  </footer>
 </body>
 </html>
