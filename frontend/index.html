@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -19,26 +20,53 @@
   </nav>
 
   <main>
+    <!-- CLASIFICACIÓN -->
     <section id="standings" class="panel">
       <h2>📊 Tabla de posiciones</h2>
+
       <div class="table-container">
         <table>
+          <thead>
+            <tr>
+              <th title="Posición en la clasificación">POS</th>
+              <th title="Nombre del jugador">JUGADOR</th>
+              <th title="Fase de clasificación">FASE</th>
+              <th title="Partidos jugados">PJ</th>
+              <th title="Partidos ganados">PG</th>
+              <th title="Partidos empatados">PE</th>
+              <th title="Partidos perdidos">PP</th>
+              <th title="Goles a favor">GF</th>
+              <th title="Goles en contra">GC</th>
+              <th title="Diferencia de goles">DG</th>
+              <th title="Puntos obtenidos">PTS</th>
+            </tr>
+          </thead>
+
           <tbody id="rows"></tbody>
         </table>
       </div>
-      <p class="legend"> 🟣Clasificado cuartos de final 🔵 Clasificado octavos de final · 🟡 Playoffs · 🔴 Eliminado</p>
+
+      <p class="legend">
+        🟣 Clasificado directamente a cuartos
+        🔵 Clasificado a ronda de 12
+        🟡 Playoffs
+        🔴 Eliminado
+      </p>
     </section>
 
+    <!-- PARTIDOS -->
     <section id="games" hidden>
+      <h2>⚽ Calendario de partidos</h2>
       <select id="round"></select>
       <div id="matches"></div>
     </section>
 
+    <!-- REGLAS -->
     <section id="rules" hidden class="panel">
       <h2>📜 Reglas y premios</h2>
 
       <p>💰 <b>Inscripción:</b> 3 capibaras. Cupo: 21 jugadores.</p>
-      <p>🏆 <b>Campeón:</b> 800 Monedas y Clasificacion para la otra liga.</p>
+      <p>🏆 <b>Campeón:</b> 800 monedas y clasificación para la otra liga.</p>
       <p>🥈 <b>Subcampeón:</b> no paga la inscripción del próximo torneo.</p>
       <p>⚽ <b>Puntos:</b> victoria 3, empate 1, derrota 0. Son 6 jornadas.</p>
       <p>📊 <b>Desempate:</b> diferencia de goles, goles a favor, victorias y orden de inscripción.</p>
@@ -56,7 +84,7 @@
         </div>
 
         <div class="qualification-item round12">
-          <b>🟢 PUESTOS 5.º – 8.º</b>
+          <b>🔵 PUESTOS 5.º – 8.º</b>
           <span>Clasifican a la ronda de 12.</span>
         </div>
 
@@ -76,15 +104,15 @@
 
       <h2>📌 Otras reglas</h2>
       <p>📵 <b>Inasistencia:</b> gana 3-0 el que esté conectado, con captura.</p>
-      <p>⏱️ <b>Plazo por jornada:</b> 3 día.</p>
+      <p>⏱️ <b>Plazo por jornada:</b> 3 días.</p>
 
     </section>
   </main>
 
-  <script type="module" src="/src/main.js"></script>
-
   <footer>
     Torneo de aficionados. No afiliado a KONAMI.
   </footer>
+
+  <script type="module" src="/src/main.js"></script>
 </body>
 </html>
