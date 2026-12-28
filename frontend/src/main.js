@@ -24,7 +24,7 @@ for (const player of await load("standings")) {
   for (const column of columns) row.insertCell().textContent = player[column];
 }
 
-const rounds = await Promise.all(Array.from({ length: 6 }, (_, i) => i + 1).map((n) => load(`matchday-${n}`)));
+const rounds = await Promise.all(Array.from({ length: 7 }, (_, i) => i + 1).map((n) => load(`matchday-${n}`)));
 rounds.forEach((_, i) => $("#round").add(new Option(`Jornada ${i + 1}`, i)));
 
 function showRound() {
