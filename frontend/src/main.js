@@ -129,3 +129,4 @@ for (const button of document.querySelectorAll("nav button")) {
 
 showRound();
 import "./finals.js";
+import "./search.js";
