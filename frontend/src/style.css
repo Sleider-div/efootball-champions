@@ -132,3 +132,5 @@ tr.eliminado {
 .team + .team { border-top: 1px solid #ffffff22; }
 .team.win { background: #fff; color: #070b24; font-weight: bold; }
 #champion { text-align: center; font-size: 1.3rem; font-weight: bold; }
+#finals { width: min(96vw, 1200px); box-sizing: border-box; position: relative; left: 50%; transform: translateX(-50%); color-scheme: dark; }
+.column { flex: 1; }
