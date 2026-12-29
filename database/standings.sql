@@ -31,7 +31,7 @@ ranked AS (
     FROM totals
 )
 SELECT *,
-       CASE WHEN pos <= 8 THEN 'clasificado'
-            WHEN pos <= 16 THEN 'playoffs'
+       CASE WHEN pos <= least(16, 32 - count(*) OVER (PARTITION BY tournament_id)) THEN 'clasificado'
+            WHEN pos <= 24 THEN 'playoffs'
             ELSE 'eliminado' END AS zona
 FROM ranked;

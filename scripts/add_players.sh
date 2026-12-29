@@ -16,5 +16,5 @@ while IFS= read -r name || [ -n "$name" ]; do
   fi
 done < jugadores.txt
 
-echo "SELECT count(*) || ' / 36 inscritos' FROM tournament_players WHERE tournament_id = 1;" | sql
+echo "SELECT count(*) || ' / 21 inscritos' FROM tournament_players WHERE tournament_id = 1;" | sql
 ./scripts/publish.sh

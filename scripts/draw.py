@@ -23,12 +23,27 @@ with Session(engine) as db, db.begin():
     db.execute(text("DELETE FROM matchdays WHERE tournament_id = :t"), {"t": t})
 
     random.shuffle(players)
+
+    # Xavier (ID 83) descansa en la jornada 1
+    xavier_id = 83
+
+    if xavier_id not in players:
+        raise SystemExit("Xavier (ID 83) no está inscrito en este torneo")
+
+    players.remove(xavier_id)
+    players.insert(0, xavier_id)
+
     played, home = set(), Counter()
     for r in range(rounds):
         rest = set(players[r * resting:(r + 1) * resting])
         active = [p for p in players if p not in rest]
         random.shuffle(active)
         matches = pair(active, played)
+        if matches is None or len(matches) != 9:
+            raise SystemExit(
+                f"No se pudieron generar 9 partidos en la jornada {r + 1}"
+            )
+
         day = db.scalar(text(
             "INSERT INTO matchdays (tournament_id, round_number) VALUES (:t, :n) RETURNING id"
         ), {"t": t, "n": r + 1})
