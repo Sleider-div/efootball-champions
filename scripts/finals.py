@@ -41,27 +41,22 @@ with engine.begin() as db:
         if run("SELECT 1 FROM knockout WHERE tournament_id = :t AND home_goals IS NOT NULL").first():
             raise SystemExit("La fase final ya tiene resultados")
         players = [r.player_id for r in run("SELECT player_id FROM standings WHERE tournament_id = :t ORDER BY pos")]
-        n = len(players)
-        if not 9 <= n <= 24:
-            raise SystemExit("Se necesitan entre 9 y 24 jugadores")
-        ties = max(0, n - 16)
-        direct = 16 - ties
-        seeds = {s: players[s - 1] for s in range(1, min(n, direct) + 1)}
-
+        if len(players) < 12:
+            raise SystemExit("Se necesitan al menos 12 jugadores")
+        seed = lambda pos: players[pos - 1] if pos <= len(players) else None
         run("DELETE FROM knockout WHERE tournament_id = :t")
-        for i in range(ties):
-            index = ORDER.index(direct + i + 1)
-            add(0, i, players[direct + i], players[n - 1 - i], (1, index // 2, index % 2))
-        for k in range(8):
-            add(1, k, seeds.get(ORDER[2 * k]), seeds.get(ORDER[2 * k + 1]), (2, k // 2, k % 2))
-        for r in (2, 3, 4):
-            for k in range(2 ** (4 - r)):
-                add(r, k, None, None, (r + 1, k // 2, k % 2) if r < 4 else None)
-        if n < 16:  # quien no tiene rival avanza solo
-            free = run("SELECT * FROM knockout WHERE tournament_id = :t AND round = 1 AND away_id IS NULL").all()
-            for row in free:
-                run("UPDATE knockout SET winner_id = home_id WHERE id = :id", id=row.id)
-                advance(row.next_round, row.next_slot, row.next_side, row.home_id)
+        for i, (a, b) in enumerate([(9, 16), (12, 13), (10, 15), (11, 14)]):
+            add(0, i, seed(a), seed(b), (1, i, 1))
+        for k, pos in enumerate([8, 5, 7, 6]):
+            add(1, k, seed(pos), None, (2, k, 1))
+        for k, pos in enumerate([1, 4, 2, 3]):
+            add(2, k, seed(pos), None, (3, k // 2, k % 2))
+        for k in range(2):
+            add(3, k, None, None, (4, 0, k))
+        add(4, 0, None, None)
+        for row in run("SELECT * FROM knockout WHERE tournament_id = :t AND round = 0 AND away_id IS NULL").all():
+            run("UPDATE knockout SET winner_id = home_id WHERE id = :id", id=row.id)
+            advance(row.next_round, row.next_slot, row.next_side, row.home_id)
 
     elif args[0] == "resultado":
         match_id, home, away = map(int, args[1:4])
