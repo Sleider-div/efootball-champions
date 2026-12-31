@@ -8,7 +8,7 @@ from app.database import engine
 
 T = int(os.environ["T"])
 ORDER = [1, 16, 8, 9, 4, 13, 5, 12, 2, 15, 7, 10, 3, 14, 6, 11]
-DOUBLE = {1, 2, 3}  # octavos, cuartos, semifinal
+DOUBLE = {0, 1, 2, 3}  # todo menos la final
 args = sys.argv[1:] or ["ver"]
 
 with engine.begin() as db:
@@ -40,7 +40,7 @@ with engine.begin() as db:
     if args[0] == "crear":
         total, pending = run("""SELECT count(*), count(*) FILTER (WHERE m.status <> 'confirmed')
             FROM matches m JOIN matchdays d ON d.id = m.matchday_id WHERE d.tournament_id = :t""").one()
-        if not total or pending:
+        if not total or (pending and "forzar" not in args):
             raise SystemExit("La liga todavía no ha terminado")
         if run("SELECT 1 FROM knockout WHERE tournament_id = :t AND (leg1_home IS NOT NULL OR leg2_home IS NOT NULL)").first():
             raise SystemExit("La fase final ya tiene resultados")
