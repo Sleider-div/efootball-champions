@@ -33,7 +33,9 @@ titles.forEach((title, round) => {
   const body = el("div", "ties");
   for (const m of matches) {
     const tie = el("div", "tie");
-    for (const [name, goals] of [[m.home, m.home_goals], [m.away, m.away_goals]]) {
+    const score = (a, b, total) => (b == null ? a ?? total : `${a ?? "-"} · ${b} = ${total ?? "?"}`);
+    for (const [name, goals] of [[m.home, score(m.leg1_home, m.leg2_home, m.home_goals)],
+                                 [m.away, score(m.leg1_away, m.leg2_away, m.away_goals)]]) {
       const row = el("div", name && name === m.winner ? "team win" : "team");
       row.append(el("span", "", name ?? "Por definir"), el("b", "", goals ?? ""));
       tie.append(row);

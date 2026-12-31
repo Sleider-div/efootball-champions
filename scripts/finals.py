@@ -8,6 +8,7 @@ from app.database import engine
 
 T = int(os.environ["T"])
 ORDER = [1, 16, 8, 9, 4, 13, 5, 12, 2, 15, 7, 10, 3, 14, 6, 11]
+DOUBLE = {1, 2, 3}  # octavos, cuartos, semifinal
 args = sys.argv[1:] or ["ver"]
 
 with engine.begin() as db:
@@ -33,12 +34,15 @@ with engine.begin() as db:
         next_round INT, next_slot INT, next_side INT,
         UNIQUE (tournament_id, round, slot))""")
 
+    for column in ("leg1_home", "leg1_away", "leg2_home", "leg2_away"):
+        run(f"ALTER TABLE knockout ADD COLUMN IF NOT EXISTS {column} INT")
+
     if args[0] == "crear":
         total, pending = run("""SELECT count(*), count(*) FILTER (WHERE m.status <> 'confirmed')
             FROM matches m JOIN matchdays d ON d.id = m.matchday_id WHERE d.tournament_id = :t""").one()
         if not total or pending:
             raise SystemExit("La liga todavía no ha terminado")
-        if run("SELECT 1 FROM knockout WHERE tournament_id = :t AND home_goals IS NOT NULL").first():
+        if run("SELECT 1 FROM knockout WHERE tournament_id = :t AND (leg1_home IS NOT NULL OR leg2_home IS NOT NULL)").first():
             raise SystemExit("La fase final ya tiene resultados")
         players = [r.player_id for r in run("SELECT player_id FROM standings WHERE tournament_id = :t ORDER BY pos")]
         if len(players) < 12:
@@ -58,26 +62,40 @@ with engine.begin() as db:
             run("UPDATE knockout SET winner_id = home_id WHERE id = :id", id=row.id)
             advance(row.next_round, row.next_slot, row.next_side, row.home_id)
 
-    elif args[0] == "resultado":
-        match_id, home, away = map(int, args[1:4])
+    elif args[0] in ("resultado", "vuelta"):
+        match_id, first, second = map(int, args[1:4])
         row = run("SELECT * FROM knockout WHERE id = :id AND tournament_id = :t", id=match_id).first()
         if row is None or row.home_id is None or row.away_id is None:
             raise SystemExit("Ese partido no existe o faltan rivales")
-        if home == away and (len(args) < 5 or args[4] not in ("1", "2")):
-            raise SystemExit("Empate: añade 1 o 2 según quién ganó en penales")
-        first = home > away if home != away else args[4] == "1"
-        winner = row.home_id if first else row.away_id
+        double = row.round in DOUBLE
+        if args[0] == "vuelta" and not double:
+            raise SystemExit("Ese cruce es a partido único: usa resultado")
         if run("""SELECT 1 FROM knockout WHERE tournament_id = :t AND round = :r AND slot = :s
-                  AND home_goals IS NOT NULL""", r=row.next_round, s=row.next_slot).first():
+                  AND (leg1_home IS NOT NULL OR leg2_home IS NOT NULL)""",
+               r=row.next_round, s=row.next_slot).first():
             raise SystemExit("El siguiente partido ya se jugó: no se puede cambiar")
-        run("UPDATE knockout SET home_goals = :h, away_goals = :a, winner_id = :w WHERE id = :id",
-            h=home, a=away, w=winner, id=match_id)
+        legs = [row.leg1_home, row.leg1_away, row.leg2_home, row.leg2_away]
+        start = 2 if args[0] == "vuelta" else 0
+        legs[start:start + 2] = [first, second]
+        total_home = total_away = winner = None
+        if legs[0] is not None and (not double or legs[2] is not None):
+            total_home = legs[0] + (legs[2] or 0)
+            total_away = legs[1] + (legs[3] or 0)
+            if total_home != total_away:
+                winner = row.home_id if total_home > total_away else row.away_id
+            elif len(args) > 4 and args[4] in ("1", "2"):
+                winner = row.home_id if args[4] == "1" else row.away_id
+            else:
+                raise SystemExit("Empate: añade 1 o 2 según quién ganó en penales")
+        run("""UPDATE knockout SET leg1_home = :a, leg1_away = :b, leg2_home = :c, leg2_away = :d,
+               home_goals = :h, away_goals = :v, winner_id = :w WHERE id = :id""",
+            a=legs[0], b=legs[1], c=legs[2], d=legs[3], h=total_home, v=total_away, w=winner, id=match_id)
         if row.next_round is not None:
             advance(row.next_round, row.next_slot, row.next_side, winner)
 
     rows = [dict(r) for r in run("""
         SELECT k.id, k.round, h.nickname AS home, a.nickname AS away,
-               k.home_goals, k.away_goals, w.nickname AS winner
+               k.leg1_home, k.leg1_away, k.leg2_home, k.leg2_away, k.home_goals, k.away_goals, w.nickname AS winner
         FROM knockout k
         LEFT JOIN players h ON h.id = k.home_id
         LEFT JOIN players a ON a.id = k.away_id
